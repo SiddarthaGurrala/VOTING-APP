@@ -1,23 +1,57 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [num1, setNum1] = useState("");
+  const [num2, setNum2] = useState("");
+  const [result, setResult] = useState("");
+
+  const add = () => {
+    setResult(Number(num1) + Number(num2));
+  };
+
+  const subtract = () => {
+    setResult(Number(num1) - Number(num2));
+  };
+
+  const multiply = () => {
+    setResult(Number(num1) * Number(num2));
+  };
+
+  const divide = () => {
+    if (num2 === "0") {
+      setResult("Cannot divide by zero");
+    } else {
+      setResult(Number(num1) / Number(num2));
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>Simple Calculator</h1>
+
+      <input
+        type="number"
+        placeholder="Enter first number"
+        value={num1}
+        onChange={(e) => setNum1(e.target.value)}
+      />
+
+      <input
+        type="number"
+        placeholder="Enter second number"
+        value={num2}
+        onChange={(e) => setNum2(e.target.value)}
+      />
+
+      <div className="buttons">
+        <button onClick={add}>Add</button>
+        <button onClick={subtract}>Subtract</button>
+        <button onClick={multiply}>Multiply</button>
+        <button onClick={divide}>Divide</button>
+      </div>
+
+      <h2>Result: {result}</h2>
     </div>
   );
 }
